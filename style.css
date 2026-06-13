@@ -1,0 +1,510 @@
+/* =======================================
+   HAFIZ & NAIMAH WEDDING
+   EMERALD BLUE GOLD LUXURY
+======================================= */
+
+:root {
+  --emerald: #0B5D5B;
+  --emerald2: #0f7774;
+  --gold: #d4af37;
+  --gold2: #f5e6a7;
+  --white: #ffffff;
+  --cream: #faf7f1;
+  --shadow: 0 10px 35px rgba(0,0,0,.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-image: url("background.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #0B5D5B; /* Fallback warna jika gambar gagal dimuat */
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* =======================================
+   FLORAL DECORATION & ANIMATION
+======================================= */
+.petals span {
+  position: fixed;
+  top: -50px;
+  font-size: 30px;
+  animation: fall 12s linear infinite;
+  opacity: .6;
+}
+
+.petals span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.petals span:nth-child(2) { left: 30%; animation-delay: 2s; }
+.petals span:nth-child(3) { left: 50%; animation-delay: 4s; }
+.petals span:nth-child(4) { left: 70%; animation-delay: 6s; }
+.petals span:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+@keyframes fall {
+  0% { transform: translateY(-100px) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+.flowers {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  opacity: .12;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flower1 {
+  top: -50px;
+  left: -50px;
+  background: radial-gradient(circle, var(--gold), transparent 70%);
+  filter: blur(50px);
+  animation: float1 8s infinite ease-in-out;
+}
+
+.flower2 {
+  right: -50px;
+  bottom: -50px;
+  background: radial-gradient(circle, #fff, transparent 70%);
+  filter: blur(60px);
+  animation: float2 10s infinite ease-in-out;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(30px); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+/* =======================================
+   COMPONENTS: NAVBAR & HERO COVER
+======================================= */
+.navbar {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, .15);
+  backdrop-filter: blur(15px);
+  padding: 15px 25px;
+  border-radius: 40px;
+  display: flex;
+  gap: 20px;
+  z-index: 999;
+}
+
+.navbar a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.navbar a:hover {
+  transform: translateY(-3px);
+}
+
+.cover {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.glass {
+  max-width: 550px;
+  width: 100%;
+  padding: 50px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .12);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, .2);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.kepada {
+  letter-spacing: 3px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 15px;
+}
+
+.small {
+  font-size: 12px;
+  opacity: .8;
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+#guest {
+  font-size: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  color: white;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 90px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-top: 20px;
+  background: linear-gradient(90deg, #b8860b, #fff4b0, #d4af37, #fff4b0, #b8860b);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 6s infinite;
+}
+
+h1 span {
+  font-size: 70px;
+}
+
+@keyframes shine {
+  0% { background-position: 0%; }
+  100% { background-position: 300%; }
+}
+
+.date {
+  font-size: 20px;
+  margin-top: 20px;
+  letter-spacing: 2px;
+}
+
+button {
+  margin-top: 35px;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(45deg, var(--gold), var(--gold2));
+  color: #0B5D5B;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .4s;
+  box-shadow: 0 5px 20px rgba(212, 175, 55, .4);
+}
+
+button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, .6);
+}
+
+/* =======================================
+   SECTIONS LAYOUT
+======================================= */
+section {
+  max-width: 950px;
+  margin: 40px auto;
+  padding: 45px;
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(12px);
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 2;
+}
+
+section h2 {
+  font-size: 36px;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold2);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+section h3 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+section p {
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* =======================================
+   SUB-SECTIONS & CARDS
+======================================= */
+.love-story, .location, .rsvp, .closing {
+  margin-top: 40px;
+}
+
+.couple {
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow: 0 8px 30px rgba(0,0,0,.2);
+  border-radius: 25px;
+  padding: 35px;
+  transition: .4s;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.card h2 { font-size: 30px; }
+.card b { display: block; margin-top: 12px; color: var(--gold2); }
+
+.love {
+  font-size: 80px;
+  text-align: center;
+  color: var(--gold);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Timeline / Love Story */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.item {
+  background: rgba(255, 255, 255, .08);
+  padding: 25px;
+  margin: 20px 0;
+  border-left: 5px solid var(--gold);
+  border-radius: 15px;
+  transition: .4s;
+}
+
+.item:hover {
+  transform: translateY(-6px);
+}
+
+/* Countdown & Event */
+#countdown {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--gold2);
+}
+
+.event { text-align: center; }
+.event p { font-size: 20px; margin: 12px 0; }
+
+/* Location & Maps */
+.location { text-align: center; }
+.maps {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 30px;
+  background: var(--gold);
+  color: #0B5D5B;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+.maps:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+/* Gift */
+.gift h3 {
+  font-size: 42px;
+  color: var(--gold2);
+  letter-spacing: 2px;
+}
+
+/* RSVP Form */
+.rsvp form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.rsvp input, .rsvp textarea, .rsvp select {
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.rsvp button {
+  margin-top: 10px;
+}
+
+/* Closing & Footer */
+.closing { text-align: center; }
+.closing h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: var(--gold);
+  margin-top: 20px;
+}
+
+footer {
+  padding: 60px;
+  text-align: center;
+  font-size: 18px;
+  background: #083f3d;
+  margin-top: 50px;
+}
+
+/* =======================================
+   RESPONSIVE DESIGN (MOBILE)
+======================================= */
+@media (max-width: 768px) {
+  h1 { font-size: 65px; }
+  #guest { font-size: 22px; }
+  .glass { padding: 30px; }
+  section { margin: 20px; padding: 30px; }
+  .couple { grid-template-columns: 1fr; }
+  .love { font-size: 55px; }
+  button { width: 100%; }
+}
+.couple-box{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:40px;
+
+flex-wrap:wrap;
+
+margin-top:40px;
+
+}
+
+.profile{
+
+width:170px;
+
+height:170px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:6px solid #D4AF37;
+
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+margin-bottom:20px;
+
+}
+
+.title{
+
+font-family:'Great Vibes',cursive;
+
+font-size:60px;
+
+text-align:center;
+
+color:#D4AF37;
+
+margin-bottom:50px;
+
+}
+
+.love{
+
+font-size:80px;
+
+color:#D4AF37;
+
+font-family:'Great Vibes',cursive;
+
+}
+
+@media(max-width:768px){
+
+.couple-box{
+
+flex-direction:column;
+
+}
+
+.love{
+
+font-size:50px;
+
+margin:20px 0;
+
+}
+
+.profile{
+
+width:140px;
+
+height:140px;
+
+
+}
+}
+.instagram{
+
+display:inline-block;
+
+margin-top:20px;
+
+padding:10px 22px;
+
+background:linear-gradient(45deg,#0B5D5B,#D4AF37);
+
+color:white;
+
+text-decoration:none;
+
+border-radius:30px;
+
+font-weight:600;
+
+transition:.3s;
+
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+.instagram:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+
+}
+}
